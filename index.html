@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selera Jajan – Prototype Klik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ph:min(844px,calc(100vh - 70px));--cream:#FBF5EC;--white:#FFFDF9;--brown:#4A2C1D;--brown2:#6B4430;--mid:#5B3A29;--soft:#7A4E34;--line:#EBDCC6;--sand:#F3E4CF;--gold:#C9892B;--red:#8E2B24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#E9DCC9;font-family:'DM Sans',system-ui,sans-serif;color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.phone{position:relative;width:390px;height:var(--ph);background:var(--cream);border-radius:38px;overflow:hidden;box-shadow:0 30px 70px rgba(74,44,29,.35);border:8px solid #2E1B11}
+.scr{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility .35s}
+.scr.on{opacity:1;visibility:visible;transform:none}
+h1,h2{font-family:'Fraunces',Georgia,serif;margin:0}
+.hd{position:relative;flex-shrink:0;background:linear-gradient(160deg,var(--brown2),var(--brown));border-radius:0 0 40px 40px;overflow:hidden;text-align:center;color:var(--white)}
+.hd:before,.hd:after{content:"";position:absolute;border-radius:50%}
+.hd:before{right:-60px;top:-60px;width:200px;height:200px;background:rgba(255,253,249,.07)}
+.hd:after{left:-60px;bottom:-80px;width:190px;height:190px;background:rgba(201,137,43,.14)}
+.hd>*{position:relative;z-index:1}
+.hd h1{font-size:28px;line-height:1.15;font-weight:700}
+.hd p{margin:8px auto 0;font-size:14px;line-height:1.5;color:#EBD7B9;max-width:290px}
+.back{position:absolute!important;left:20px;top:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,253,249,.14);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;color:#F3D9A8;margin:0}
+.logo{flex-shrink:0;border-radius:50%;overflow:hidden;background:#F3DFC4;border:4px solid var(--white);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.card{position:relative;margin:-36px 20px 0;padding:24px 22px 22px;background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:0 14px 30px rgba(74,44,29,.14);display:flex;flex-direction:column;gap:16px;z-index:2}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld label{font-size:13px;font-weight:700}
+.in{position:relative}
+.in input{width:100%;height:52px;padding:0 16px;border:1.5px solid #D9C3A5;border-radius:14px;background:var(--white);font:15px 'DM Sans',sans-serif;color:var(--brown);outline:none;transition:border .2s,box-shadow .2s}
+.in input::placeholder{color:#8A6F5A}
+.in input:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(201,137,43,.3)}
+.in.pw input{padding-right:52px}
+.eye{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border:0;border-radius:18px;background:var(--brown);color:var(--white);font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px rgba(74,44,29,.28);transition:transform .15s,background .2s;width:100%}
+.btn:hover{background:#5d3926}.btn:active{transform:scale(.98)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:14px;border:1.5px solid var(--brown);background:transparent;font-size:14px;font-weight:700;color:var(--brown);cursor:pointer}
+.btn2:hover{background:var(--sand)}
+.lnk{align-self:flex-end;min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--red);background:none;border:0;cursor:pointer;margin:-8px 0 -6px}
+.note{display:flex;gap:12px;margin:18px 28px 0;font-size:12.5px;line-height:1.55;color:var(--mid)}
+.foot{margin-top:auto;padding:24px 20px 32px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--mid)}
+.foot p{margin:0}
+/* splash */
+#splash{background:linear-gradient(180deg,#FFFDF9,#F8EDDC 52%,#EBD5B7);align-items:center;cursor:pointer;overflow:hidden}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#splash{--lg:clamp(120px,calc(var(--ph)*.24),200px);--sb:clamp(110px,calc(var(--ph)*.17),150px)}
+.sc{position:absolute;left:0;right:0;top:0;bottom:var(--sb);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12px}
+.lw{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sl{position:relative;width:var(--lg);height:var(--lg);border:8px solid #fff;box-shadow:0 24px 48px rgba(74,44,29,.25);animation:pop .9s ease both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.stxt{position:relative;margin-top:calc(var(--lg)*.5);text-align:center;padding:0 32px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:fade 1s .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stxt h1{font-size:clamp(30px,calc(var(--ph)*.05),42px);line-height:1.05;letter-spacing:-.5px}
+.sbot{position:absolute;left:0;right:0;bottom:0;height:var(--sb);background:var(--brown);border-radius:40px 40px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F8EDDC}
+.bar{width:180px;height:6px;border-radius:3px;background:rgba(255,253,249,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:#F3D9A8}
+/* profil */
+.chip{padding:6px 14px;border-radius:999px;background:var(--sand);font-size:12px;font-weight:700}
+.box{margin:24px 20px 0;padding:20px;background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 16px rgba(74,44,29,.06)}
+.box h2,.sec{font-size:19px;font-weight:600}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:18px;transition:transform .15s,box-shadow .2s}
+a.row:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(74,44,29,.12)}
+.ic{width:44px;height:44px;flex-shrink:0;border-radius:14px;background:var(--sand);display:flex;align-items:center;justify-content:center}
+.row small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--soft);margin-bottom:3px}
+.row span{font-size:14px;line-height:1.5}
+.toast{position:absolute;left:20px;right:20px;bottom:24px;padding:14px 18px;border-radius:16px;background:var(--brown);color:var(--white);font-size:14px;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+.ok{display:none;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 0}
+.ok h2{font-size:20px}.ok p{margin:0;font-size:14px;line-height:1.55;color:var(--mid)}
+.dock{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:440px}
+.dock button{border:1px solid #CDB594;background:#F6EBDA;color:var(--brown);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.dock button.on{background:var(--brown);color:var(--white);border-color:var(--brown)}
+
+.hello{position:absolute;left:24px;right:24px;top:36px;text-align:left}
+.hello h1{font-size:28px}.hello p{margin:6px 0 0;max-width:none}
+.srch{position:relative;margin:-30px 20px 0;z-index:3}
+.srch input{width:100%;height:56px;padding:0 16px 0 48px;border:1.5px solid var(--line);border-radius:18px;background:var(--white);font:15px 'DM Sans',sans-serif;color:var(--brown);outline:none;box-shadow:0 12px 26px rgba(74,44,29,.14)}
+.srch input:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(201,137,43,.3)}
+.srch svg{position:absolute;left:16px;top:17px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:88px;background:var(--white);border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:700;color:var(--brown);cursor:pointer;text-align:left;transition:transform .15s,box-shadow .2s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(74,44,29,.12)}
+.tile .ic{width:38px;height:38px;border-radius:12px}
+.tile small{display:block;font-size:11px;font-weight:500;color:var(--soft);margin-top:2px}
+.tile.out{grid-column:1/-1;flex-direction:row;align-items:center;min-height:60px;border-color:var(--brown);background:transparent}
+.cats{display:flex;gap:8px;margin:0 20px 14px}
+.cat{border:1.5px solid #D9C3A5;background:var(--white);color:var(--brown);border-radius:999px;padding:8px 16px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer}
+.cat.on{background:var(--brown);border-color:var(--brown);color:var(--white)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 20px}
+.pc{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(74,44,29,.06)}
+.pc .ph{height:88px;display:flex;align-items:center;justify-content:center;font:700 38px 'Fraunces',serif;color:rgba(255,253,249,.92)}
+.pc .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.pc b{font-size:14px}.pc span{font-size:12px;color:var(--soft)}
+.pc .pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.pc .pr i{font-style:normal;font-size:14px;font-weight:700}
+.add{width:40px;height:40px;border:0;border-radius:12px;background:var(--brown);color:var(--white);font-size:22px;line-height:1;cursor:pointer}
+.add:active{transform:scale(.94)}
+.dlg{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(46,27,17,.58)}
+.dlg.on{display:flex}
+.dlg>div{width:100%;background:var(--white);border-radius:26px;padding:26px 22px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.dlg h2{font-size:22px}.dlg p{margin:0;font-size:14px;line-height:1.55;color:var(--mid)}
+
+.hd .back svg,.tb .back2 svg{display:block}
+.sb{display:flex;align-items:center;gap:12px;width:calc(100% - 40px);height:56px;margin:-28px 20px 0;padding:0 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--white);font:15px 'DM Sans',sans-serif;color:#8A6F5A;text-align:left;cursor:pointer;box-shadow:0 12px 26px rgba(74,44,29,.14);position:relative;z-index:3}
+.ls{display:flex;flex-direction:column;gap:10px;margin:0 20px}
+.lr{display:flex;align-items:center;gap:14px;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.lr:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(74,44,29,.12)}
+.sw{width:64px;height:64px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 28px 'Fraunces',serif;color:rgba(255,253,249,.92)}
+.lt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lt b{font-size:14px}.lt span{font-size:12px;color:var(--soft)}.lt i{font-style:normal;font-size:14px;font-weight:700;margin-top:4px}
+.tb{display:flex;gap:10px;align-items:center;padding:20px 20px 12px;flex-shrink:0;width:100%}
+.back2{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tb .in{flex:1}
+.sub{margin:0 24px 10px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--soft)}
+.stp{display:flex;align-items:center;gap:16px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--brown);background:var(--white);font-size:22px;color:var(--brown);cursor:pointer}
+.stp b{min-width:28px;text-align:center;font-size:20px}
+
+.cartbtn{position:absolute!important;right:20px;top:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,253,249,.14);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.cb{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--brown);font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
+.fc{margin:6px 20px 0;padding:22px;background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 24px rgba(74,44,29,.1);display:flex;flex-direction:column;gap:16px}
+.fc textarea{width:100%;min-height:92px;padding:14px 16px;border:1.5px solid #D9C3A5;border-radius:14px;background:var(--white);font:15px 'DM Sans',sans-serif;color:var(--brown);outline:none;resize:vertical}
+.fc textarea:focus,.in input:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(201,137,43,.3)}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;cursor:pointer;transition:border .2s,background .2s}
+.opt input{margin-top:3px;width:20px;height:20px;accent-color:#4A2C1D;flex-shrink:0}
+.opt:has(input:checked){border-color:var(--brown);background:#FFF6E8}
+.opt b{font-size:15px;display:block}.opt span{font-size:12.5px;line-height:1.5;color:var(--mid);display:block;margin-top:3px}
+.sr{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mid)}
+.sr.t{font-size:17px;font-weight:700;color:var(--brown);padding-top:12px;border-top:1px dashed #D9C3A5}
+.mini{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--soft);margin:0}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:var(--mid)}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--sand);border-radius:16px}
+.acc b{font-size:18px;letter-spacing:1px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:190px;padding:20px;border:2px dashed #C9B08E;border-radius:20px;background:#FFF9F0;text-align:center;cursor:pointer;color:var(--mid);font-size:14px;overflow:hidden}
+.drop img{max-width:100%;max-height:260px;border-radius:12px}
+.big{width:84px;height:84px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 14px 28px rgba(74,44,29,.3);animation:pop .7s ease both}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+.fld.err input,.fld.err textarea{border-color:#B3261E;background:#FFF5F3}
+.em{margin:0;font-size:12.5px;font-weight:700;color:#B3261E}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 20px 34px;font-size:14px;color:var(--soft)}
+.tl li:last-child{padding-bottom:0}
+.tl li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:2px solid #D9C3A5;background:var(--white)}
+.tl li:after{content:"";position:absolute;left:9px;top:24px;bottom:2px;width:2px;background:#E6D5BC}
+.tl li:last-child:after{display:none}
+.tl li.d{color:var(--brown);font-weight:700}.tl li.d:before{background:var(--brown);border-color:var(--brown)}.tl li.d:after{background:var(--brown)}
+.stars{display:flex;gap:4px}.stars button{width:48px;height:48px;border:0;background:transparent;font-size:38px;line-height:1;color:#D9C3A5;cursor:pointer}.stars button.on{color:var(--gold)}
+.ch{padding:4px 10px;border-radius:999px;background:var(--sand);font-size:11px;font-weight:700;white-space:nowrap}.ch.ok{background:#E3EFD9;color:#2F5D1E}
+.faq{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.faq summary{min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:700;cursor:pointer}
+.faq p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--mid)}
+.av{width:88px;height:88px;border-radius:50%;background:var(--brown);color:var(--white);font:700 38px 'Fraunces',serif;display:flex;align-items:center;justify-content:center;margin:-44px auto 0;border:4px solid var(--cream);box-shadow:0 10px 24px rgba(74,44,29,.25);position:relative;z-index:3}
+.tabs{display:flex;gap:8px;margin:0 20px 14px}
+
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-30px 20px 0;position:relative;z-index:3}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(74,44,29,.12)}
+.stat small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--soft)}
+.stat b{display:block;margin-top:6px;font:700 24px 'Fraunces',serif;color:var(--brown)}
+.proof{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--sand)}
+.rej{background:#FBE4E0!important;color:#B3261E!important}
+
+.in select{width:100%;height:52px;padding:0 16px;border:1.5px solid #D9C3A5;border-radius:14px;background:var(--white);font:15px 'DM Sans',sans-serif;color:var(--brown);outline:none}
+.in select:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(201,137,43,.3)}
+.clrs{display:flex;gap:10px;flex-wrap:wrap}.clr{position:relative;cursor:pointer}.clr input{position:absolute;opacity:0;inset:0}
+.clr span{display:block;width:40px;height:40px;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 1.5px #D9C3A5}
+.clr input:checked+span{box-shadow:0 0 0 3px var(--brown)}.clr input:focus-visible+span{box-shadow:0 0 0 3px var(--gold)}
+.add[disabled]{opacity:.35;cursor:not-allowed}
+.hab{opacity:.6}
+.bar2{height:8px;border-radius:4px;background:#EFE2CE;overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--brown);border-radius:4px}
+.rk{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+@media(max-width:500px){:root{--ph:100dvh!important}body{background:var(--cream);gap:0;justify-content:flex-start}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.dock,#ver{display:none}}
+
+.dock,#ver{display:none!important}
+:root{--ph:min(844px,calc(100vh - 24px))}
+body{gap:0}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<section class="scr on" id="splash" data-title="Splash">
+<div class="sc"><div class="lw">
+<div class="ring" style="width:calc(var(--lg)*2.8);height:calc(var(--lg)*2.8);border:1px solid rgba(91,58,41,.1)"></div>
+<div class="ring" style="width:calc(var(--lg)*2);height:calc(var(--lg)*2);border:1px solid rgba(91,58,41,.16)"></div>
+<div class="ring" style="width:calc(var(--lg)*1.45);height:calc(var(--lg)*1.45);background:rgba(255,253,249,.75)"></div>
+<div class="logo sl"><img data-logo alt="Logo Selera Jajan"></div></div>
+<div class="stxt">
+<h1>Selera Jajan</h1>
+<svg width="120" height="12" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path d="M4 8C30 2 70 2 116 7" stroke="#C9892B" stroke-width="3" stroke-linecap="round"/></svg>
+<p style="margin:0;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--soft)">JAJAN PASAR · HOMEMADE</p>
+<p style="margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mid);max-width:270px">Cita rasa tradisional yang bikin kangen, langsung dari dapur rumahan.</p>
+</div></div>
+<div class="sbot"><div class="bar"><i id="bar"></i></div><p style="margin:0;font-size:13px">Menyiapkan cita rasa untukmu…</p><p style="margin:0;font-size:11px;letter-spacing:1px;color:#D9BFA0">Ketuk untuk lanjut · @_selerajajan</p></div>
+</section>
+
+<section class="scr" id="profil" data-title="A-01 Profil">
+<div class="hd" style="height:230px;padding-top:40px"><p class="eyebrow">PROFIL TOKO</p></div>
+<div class="logo" style="width:160px;height:160px;margin:-80px auto 0;border:6px solid var(--cream);box-shadow:0 16px 32px rgba(74,44,29,.25);flex-shrink:0;position:relative;z-index:3"><img data-logo alt="Logo Selera Jajan"></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;padding:0 24px;text-align:center">
+<h1 style="font-size:32px;line-height:1.1">Selera Jajan</h1>
+<p style="margin:0;font-size:14px;color:var(--soft)">@_selerajajan</p>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center"><span class="chip">Homemade</span><span class="chip">Jajan Pasar</span><span class="chip">Pesan Online</span></div>
+</div>
+<div class="box"><h2 style="margin-bottom:10px">Tentang Selera Jajan</h2><p style="margin:0;font-size:14px;line-height:1.65;color:var(--mid)">Selera Jajan adalah usaha rumahan yang menghadirkan jajan pasar tradisional dengan rasa yang akrab dan menghangatkan. Dibuat dengan sepenuh hati dari bahan pilihan, setiap jajanan siap menemani momen santai, arisan, hingga hantaran acara. Pesan mudah lewat website, nikmati kelezatan Nusantara tanpa perlu keluar rumah.</p></div>
+<h2 class="sec" style="margin:24px 24px 12px">Informasi &amp; Kontak</h2>
+<div style="display:flex;flex-direction:column;gap:10px;margin:0 20px">
+<div class="row" style="align-items:flex-start"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>ALAMAT</small><span>Jl. Brotojoyo Timur II No.45, RT 04 / RW 02, Kel. Panggung Kidul, Kec. Semarang Utara</span></div></div>
+<a class="row" href="https://wa.me/62895428675392" target="_blank" rel="noopener"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.9.7c-.8-.4-1.6-1.2-2-2l.7-.9-1-2z"/></svg></div><div><small>WHATSAPP PEMESANAN</small><span style="font-size:15px;font-weight:500">0895428675392</span></div></a>
+<a class="row" href="https://instagram.com/_selerajajan" target="_blank" rel="noopener"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg></div><div><small>INSTAGRAM</small><span style="font-size:15px;font-weight:500">@_selerajajan</span></div></a>
+</div>
+<div style="margin:auto 20px 0;padding:24px 0 28px;display:flex;flex-direction:column;gap:12px"><button class="btn" data-go="login">Lanjut ke Login <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<section class="scr" id="login" data-title="A-02 Login">
+<div class="hd" style="height:250px"><button class="back" data-go="profil" aria-label="Kembali ke Profil Toko"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<div class="logo" style="width:80px;height:80px;margin:36px auto 18px"><img data-logo alt="Logo"></div><h1>Selamat Datang</h1><p>Masuk untuk mulai memesan jajan pasar favoritmu.</p></div>
+<form class="card" id="fLogin" novalidate>
+<div class="fld"><label for="lEmail">Email</label><div class="in"><input id="lEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div></div>
+<div class="fld"><label for="lPw">Kata Sandi</label><div class="in pw"><input id="lPw" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required><button type="button" class="eye" data-eye="lPw" aria-label="Tampilkan kata sandi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button type="button" class="lnk" data-go="lupa">Lupa kata sandi?</button>
+<button class="btn" type="submit">Masuk</button>
+</form>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p style="margin:0">Pelanggan dan admin masuk lewat halaman yang sama. Sistem mengenali peran akunmu otomatis. Akun admin memakai email dan kata sandi khusus.</p></div>
+<div class="foot"><p>Belum punya akun?</p><button class="btn2" data-go="daftar">Daftar Sekarang</button></div>
+</section>
+
+<section class="scr" id="daftar" data-title="A-03 Registrasi">
+<div class="hd" style="height:210px"><button class="back" data-go="login" aria-label="Kembali ke Login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="eyebrow" style="padding-top:44px">REGISTRASI</p><h1 style="margin-top:22px">Buat Akun Baru</h1><p>Daftar dulu supaya bisa memesan jajan pasar favoritmu.</p></div>
+<form class="card" id="fDaftar" style="margin-top:-34px" novalidate>
+<div class="fld"><label for="dNama">Nama Lengkap</label><div class="in"><input id="dNama" type="text" placeholder="Nama lengkap" autocomplete="name" required></div></div>
+<div class="fld"><label for="dWa">Nomor WhatsApp</label><div class="in"><input id="dWa" type="tel" data-msg="Nomor WhatsApp belum benar (min. 9 angka)." placeholder="08xxxxxxxxxx" autocomplete="tel" required></div></div>
+<div class="fld"><label for="dEmail">Email</label><div class="in"><input id="dEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div></div>
+<div class="fld"><label for="dPw">Kata Sandi</label><div class="in pw"><input id="dPw" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required><button type="button" class="eye" data-eye="dPw" aria-label="Tampilkan kata sandi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<div class="fld"><label for="dPw2">Konfirmasi Kata Sandi</label><div class="in pw"><input id="dPw2" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password" required><button type="button" class="eye" data-eye="dPw2" aria-label="Tampilkan konfirmasi kata sandi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button class="btn" type="submit" style="margin-top:4px">Daftar</button>
+</form>
+<div class="foot"><p>Sudah punya akun?</p><button class="btn2" data-go="login">Masuk</button></div>
+</section>
+
+<section class="scr" id="lupa" data-title="A-04 Lupa Sandi">
+<div class="hd" style="height:270px"><button class="back" data-go="login" aria-label="Kembali ke Login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<div class="logo" style="width:80px;height:80px;margin:40px auto 18px;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div><h1>Lupa Kata Sandi?</h1><p>Tenang, masukkan email akunmu dan kami kirim tautan untuk mengatur ulang kata sandi.</p></div>
+<div class="card" style="gap:18px">
+<form id="fLupa" style="display:flex;flex-direction:column;gap:18px" novalidate>
+<div class="fld"><label for="rEmail">Email Terdaftar</label><div class="in"><input id="rEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div></div>
+<button class="btn" type="submit">Kirim Tautan Reset</button></form>
+<div class="ok" id="okLupa"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg><h2>Tautan Terkirim</h2><p>Kami mengirim tautan reset ke <b id="okMail"></b>. Cek kotak masuk atau folder spam.</p></div>
+</div>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p style="margin:0">Belum menerima email? Cek folder spam, atau hubungi penjual lewat WhatsApp pemesanan.</p></div>
+<div class="foot"><p>Sudah ingat kata sandimu?</p><button class="btn2" data-go="login">Kembali ke Login</button></div>
+</section>
+
+
+<section class="scr" id="beranda" data-title="P-01 Beranda">
+<div class="hd" style="height:200px"><button class="cartbtn" data-go="keranjang" aria-label="Buka keranjang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="cb">0</span></button><div class="hello"><p class="eyebrow">P-01 · BERANDA</p><h1 style="margin-top:12px">Halo, <span id="nm">Pelanggan</span></h1><p>Mau jajan apa hari ini?</p></div></div>
+<div class="srch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Cari jajan pasar…" aria-label="Cari jajan pasar"></div>
+<h2 class="sec" style="margin:24px 24px 12px">Menu</h2>
+<div class="tiles"><button class="tile" data-menu="Katalog"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></div><div>Katalog<small>Lihat semua jajan</small></div></button><button class="tile" data-menu="Pemesanan"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></div><div>Pemesanan<small>Keranjang &amp; checkout</small></div></button><button class="tile" data-menu="Riwayat &amp; Status"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div>Riwayat &amp; Status<small>Pantau pesananmu</small></div></button><button class="tile" data-menu="Akun"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div><div>Akun<small>Profil &amp; bantuan</small></div></button><button class="tile out" id="askExit"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg></div><div>5. Keluar<small>Akhiri sesi</small></div></button></div>
+<h2 class="sec" style="margin:26px 24px 12px">Jajan Hari Ini</h2>
+<div class="cats"><button class="cat on" data-cat="semua">Semua</button><button class="cat" data-cat="manis">Manis</button><button class="cat" data-cat="gurih">Gurih</button></div>
+<div class="pg" id="pg"><div class="pc" data-n="klepon" data-k="manis"><div class="ph" style="background:#7A9A52">K</div><div class="pb"><b>Klepon</b><span>Isi gula merah, balut kelapa</span><div class="pr"><i>Rp 3.000</i><button class="add" aria-label="Tambah Klepon ke keranjang" data-add="Klepon">+</button></div></div></div><div class="pc" data-n="lemper" data-k="gurih"><div class="ph" style="background:#B8863B">L</div><div class="pb"><b>Lemper</b><span>Ketan isi ayam suwir</span><div class="pr"><i>Rp 4.000</i><button class="add" aria-label="Tambah Lemper ke keranjang" data-add="Lemper">+</button></div></div></div><div class="pc" data-n="onde-onde" data-k="manis"><div class="ph" style="background:#C98A2B">O</div><div class="pb"><b>Onde-onde</b><span>Wijen renyah isi kacang hijau</span><div class="pr"><i>Rp 3.500</i><button class="add" aria-label="Tambah Onde-onde ke keranjang" data-add="Onde-onde">+</button></div></div></div><div class="pc" data-n="dadar gulung" data-k="manis"><div class="ph" style="background:#5E8B5A">D</div><div class="pb"><b>Dadar Gulung</b><span>Kulit hijau, isi kelapa manis</span><div class="pr"><i>Rp 3.000</i><button class="add" aria-label="Tambah Dadar Gulung ke keranjang" data-add="Dadar Gulung">+</button></div></div></div><div class="pc" data-n="risoles" data-k="gurih"><div class="ph" style="background:#A5633C">R</div><div class="pb"><b>Risoles</b><span>Isi sayur dan telur</span><div class="pr"><i>Rp 5.000</i><button class="add" aria-label="Tambah Risoles ke keranjang" data-add="Risoles">+</button></div></div></div><div class="pc" data-n="nagasari" data-k="manis"><div class="ph" style="background:#8E6B4A">N</div><div class="pb"><b>Nagasari</b><span>Pisang berbalut tepung beras</span><div class="pr"><i>Rp 3.500</i><button class="add" aria-label="Tambah Nagasari ke keranjang" data-add="Nagasari">+</button></div></div></div></div>
+<p id="empty" style="display:none;margin:8px 24px;font-size:14px;color:var(--mid)">Jajan yang kamu cari belum ada.</p>
+<p style="margin:20px 24px 28px;font-size:12px;color:var(--soft);text-align:center">Data produk dan harga hanya contoh untuk prototype.</p>
+</section>
+
+<section class="scr" id="katalog" data-title="P-02 Katalog">
+<div class="hd" style="height:170px"><button class="back" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="cartbtn" data-go="keranjang" aria-label="Buka keranjang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="cb">0</span></button><p class="eyebrow" style="padding-top:44px">P-02 · KATALOG</p><h1 style="margin-top:14px">Daftar Jajanan</h1></div>
+<button class="sb" data-go="cari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Cari jajan pasar…</span></button>
+<div class="cats" style="margin-top:20px"><button class="cat on" data-kc="semua">Semua</button><button class="cat" data-kc="manis">Manis</button><button class="cat" data-kc="gurih">Gurih</button></div>
+<div id="kList" style="padding-bottom:28px"></div>
+</section>
+
+<section class="scr" id="cari" data-title="P-03 Pencarian">
+<div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="in"><input id="cq" type="search" placeholder="Cari klepon, lemper…" aria-label="Cari jajanan"></div></div>
+<p class="sub">PENCARIAN POPULER</p>
+<div class="cats" id="sug" style="flex-wrap:wrap"></div>
+<p class="sub" id="cn" style="margin-top:6px"></p>
+<div class="ls" id="cList" style="padding-bottom:28px"></div>
+<p id="cEmpty" style="display:none;margin:12px 24px;font-size:14px;line-height:1.55;color:var(--mid)">Jajanan yang kamu cari belum ada. Coba kata kunci lain.</p>
+</section>
+
+<section class="scr" id="detail" data-title="P-04 Detail">
+<div id="dtHero" style="position:relative;height:270px;flex-shrink:0;border-radius:0 0 40px 40px;display:flex;align-items:center;justify-content:center;font:700 110px 'Fraunces',serif;color:rgba(255,253,249,.9)"><button class="back" data-back aria-label="Kembali" style="top:28px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="cartbtn" data-go="keranjang" aria-label="Buka keranjang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="cb">0</span></button><span id="dtL"></span></div>
+<div style="padding:22px 24px 0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px"><span class="chip" id="dtCat"></span><span style="font-size:12px;color:var(--soft)">P-04 · Detail Jajanan</span></div>
+<h1 id="dtName" style="font-size:30px;line-height:1.1"></h1>
+<p id="dtPrice" style="margin:0;font-size:20px;font-weight:700"></p>
+<p id="dtDesc" style="margin:4px 0 0;font-size:14px;line-height:1.65;color:var(--mid)"></p>
+</div>
+<div class="box" style="margin-top:20px"><div style="display:flex;align-items:center;justify-content:space-between"><div><b style="font-size:14px">Jumlah</b><div style="font-size:12px;color:var(--soft);margin-top:2px">Harga per buah</div></div><div class="stp"><button id="qm" aria-label="Kurangi jumlah">−</button><b id="dtQty">1</b><button id="qp" aria-label="Tambah jumlah">+</button></div></div></div>
+<div style="margin:auto 20px 0;padding:22px 0 28px;display:flex;flex-direction:column;gap:12px">
+<button class="btn" id="dtAdd">Tambah ke Keranjang · <span id="dtTot"></span></button>
+<a class="btn2" id="dtWa" href="#" target="_blank" rel="noopener" style="width:100%">Tanya penjual via WhatsApp</a></div>
+</section>
+
+<section class="scr" id="keranjang" data-title="P-05 Keranjang"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Keranjang</h2></div><p class="sub" style="margin-top:0">P-05 · LANGKAH 1 DARI 8</p>
+<div id="kr" style="display:flex;flex-direction:column;gap:12px;margin:0 20px"></div>
+<div style="margin:auto 20px 0;padding:22px 0 28px"><button class="btn" id="toAlamat">Lanjut ke Alamat</button></div></section>
+
+<section class="scr" id="alamat" data-title="P-06 Alamat"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Alamat Pengiriman</h2></div><p class="sub" style="margin-top:0">P-06 · LANGKAH 2 DARI 8</p>
+<form class="fc" id="fAlamat" novalidate><div class="fld"><label for="aNama">Nama Penerima</label><div class="in"><input id="aNama" type="text" placeholder="Nama lengkap" autocomplete="name" required></div></div><div class="fld"><label for="aWa">Nomor WhatsApp</label><div class="in"><input id="aWa" type="tel" data-msg="Nomor WhatsApp belum benar (min. 9 angka)." placeholder="08xxxxxxxxxx" autocomplete="tel" required></div></div>
+<div class="fld"><label for="aAl">Alamat Lengkap</label><textarea id="aAl" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan" required></textarea></div>
+<div class="fld"><label for="aCat">Catatan (opsional)</label><div class="in"><input id="aCat" type="text" placeholder="Contoh: titip di pos satpam"></div></div>
+<button class="btn" type="submit">Lanjut</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="metode" data-title="P-07 Pengambilan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Metode Pengambilan</h2></div><p class="sub" style="margin-top:0">P-07 · LANGKAH 3 DARI 8</p>
+<form class="fc" id="fMetode" novalidate>
+<label class="opt"><input type="radio" name="mt" value="antar" checked><div><b>Diantar ke Alamat</b><span>Pesanan diantar ke alamat penerima. Ongkir contoh Rp 5.000.</span></div></label>
+<label class="opt"><input type="radio" name="mt" value="ambil"><div><b>Ambil Sendiri</b><span>Ambil di toko: Jl. Brotojoyo Timur II No.45, Kel. Panggung Kidul, Kec. Semarang Utara. Gratis.</span></div></label>
+<div class="fld"><label for="mTgl">Tanggal diantar / diambil</label><div class="in"><input id="mTgl" type="date" required></div></div>
+<button class="btn" type="submit">Lanjut ke Checkout</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="checkout" data-title="P-08 Checkout"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Checkout</h2></div><p class="sub" style="margin-top:0">P-08 · LANGKAH 4 DARI 8</p>
+<div id="co" style="display:flex;flex-direction:column;gap:12px;margin:0 20px"></div>
+<div style="margin:auto 20px 0;padding:22px 0 28px"><button class="btn" data-go="bayar">Pilih Pembayaran</button></div></section>
+
+<section class="scr" id="bayar" data-title="P-09 Pembayaran"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Metode Pembayaran</h2></div><p class="sub" style="margin-top:0">P-09 · LANGKAH 5 DARI 8</p>
+<form class="fc" id="fBayar" novalidate>
+<label class="opt"><input type="radio" name="by" value="transfer" checked><div><b>Transfer Bank</b><span>Transfer ke rekening toko, lalu unggah bukti pembayaran.</span></div></label>
+<label class="opt"><input type="radio" name="by" value="qris"><div><b>QRIS</b><span>Scan kode QR dari aplikasi bank atau e-wallet, lalu unggah bukti.</span></div></label>
+<label class="opt"><input type="radio" name="by" value="cod"><div><b>Bayar di Tempat</b><span>Bayar tunai saat pesanan diterima atau diambil. Tanpa unggah bukti.</span></div></label>
+<button class="btn" type="submit">Lanjut</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="instruksi" data-title="P-10 Instruksi"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Instruksi Pembayaran</h2></div><p class="sub" style="margin-top:0">P-10 · LANGKAH 6 DARI 8</p>
+<div class="fc" id="inBody"></div>
+<div style="margin:auto 20px 0;padding:22px 0 28px"><button class="btn" data-go="bukti">Saya Sudah Membayar</button></div></section>
+
+<section class="scr" id="bukti" data-title="P-11 Bukti"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Unggah Bukti Pembayaran</h2></div><p class="sub" style="margin-top:0">P-11 · LANGKAH 7 DARI 8</p>
+<form class="fc" id="fBukti" novalidate><label class="drop" id="drop" for="file"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7A4E34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Ketuk untuk memilih foto</b><span>Format JPG atau PNG, tangkapan layar juga boleh.</span></label><input id="file" type="file" accept="image/*" style="display:none">
+<button class="btn" type="submit" id="sendProof" disabled>Kirim Bukti</button></form>
+<p class="note" style="margin-top:14px"><span style="font-size:12.5px;line-height:1.55;color:var(--mid)">Pesananmu diverifikasi penjual setelah bukti diterima. Langkah ini hanya untuk transfer dan QRIS.</span></p></section>
+
+<section class="scr" id="konfirmasi" data-title="P-12 Konfirmasi">
+<div style="padding:56px 24px 0;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center"><div class="big"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+<p class="mini">P-12 · LANGKAH 8 DARI 8</p><h1 style="font-size:28px">Pesanan Diterima</h1><p id="koSub" style="margin:0;font-size:14px;line-height:1.6;color:var(--mid);max-width:300px"></p></div>
+<div class="fc" id="koBody" style="margin-top:22px"></div>
+<div style="margin:auto 20px 0;padding:22px 0 28px;display:flex;flex-direction:column;gap:12px"><button class="btn" id="koHome">Kembali ke Beranda</button><button class="btn2" id="koSt" style="width:100%">Lihat Status Pesanan</button><a class="btn2" id="koWa" href="#" target="_blank" rel="noopener" style="width:100%">Hubungi Penjual via WhatsApp</a></div></section>
+
+<section class="scr" id="riwayat" data-title="P-13 Riwayat"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Pesanan Saya</h2></div><p class="sub" style="margin-top:0">P-13 · MODUL RIWAYAT &amp; STATUS</p>
+<div class="tabs"><button class="cat on" data-rt="jalan">Berlangsung</button><button class="cat" data-rt="selesai">Selesai</button></div>
+<div class="ls" id="rwList" style="padding-bottom:28px"></div></section>
+
+<section class="scr" id="pesanan" data-title="P-14 Detail Pesanan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Detail Pesanan</h2></div><p class="sub" style="margin-top:0">P-14 · MODUL RIWAYAT &amp; STATUS</p>
+<div id="dp" style="display:flex;flex-direction:column;gap:12px;margin:0 20px 28px"></div></section>
+
+<section class="scr" id="ulasan" data-title="P-15 Ulasan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Ulasan &amp; Rating</h2></div><p class="sub" style="margin-top:0">P-15 · MODUL RIWAYAT &amp; STATUS</p>
+<form class="fc" id="fUlasan" novalidate><p class="mini" id="ulNo"></p><div><b style="font-size:15px">Bagaimana jajanannya?</b><div class="stars" id="stars" role="radiogroup" aria-label="Rating"><button type="button" data-star="1" aria-label="1 bintang">★</button><button type="button" data-star="2" aria-label="2 bintang">★</button><button type="button" data-star="3" aria-label="3 bintang">★</button><button type="button" data-star="4" aria-label="4 bintang">★</button><button type="button" data-star="5" aria-label="5 bintang">★</button></div></div>
+<div class="fld"><label for="ulT">Ceritakan pengalamanmu (opsional)</label><textarea id="ulT" placeholder="Rasa, kemasan, ketepatan waktu…"></textarea></div>
+<button class="btn" type="submit">Kirim Ulasan</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="akun" data-title="P-16 Profil Saya">
+<div class="hd" style="height:130px"><button class="back" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p class="eyebrow" style="padding-top:44px">P-16 · PROFIL SAYA</p></div>
+<div class="av" id="avA">P</div>
+<div style="text-align:center;padding:12px 24px 0"><h1 id="akNm" style="font-size:26px">Pelanggan</h1><p id="akMail" style="margin:4px 0 0;font-size:14px;color:var(--soft)"></p></div>
+<div style="display:flex;flex-direction:column;gap:10px;margin:20px 20px 0"><div class="row" style="align-items:flex-start"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><div><small>WHATSAPP</small><span id="akWa">-</span></div></div><div class="row" style="align-items:flex-start"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>ALAMAT UTAMA</small><span id="akAl">-</span></div></div><div class="row" style="align-items:flex-start"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div><div><small>TOTAL PESANAN</small><span id="akCnt">0</span></div></div></div>
+<div style="margin:auto 20px 0;padding:24px 0 28px;display:flex;flex-direction:column;gap:12px"><button class="btn" data-go="ubahprofil">Ubah Profil &amp; Alamat</button><button class="btn2" data-go="bantuan" style="width:100%">Bantuan / Hubungi Penjual</button></div></section>
+
+<section class="scr" id="ubahprofil" data-title="P-17 Ubah Profil"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Ubah Profil &amp; Alamat</h2></div><p class="sub" style="margin-top:0">P-17 · MODUL AKUN</p>
+<form class="fc" id="fUbah" novalidate><div class="fld"><label for="uNama">Nama Lengkap</label><div class="in"><input id="uNama" type="text" placeholder="Nama lengkap" autocomplete="name" required ></div></div><div class="fld"><label for="uMail">Email</label><div class="in"><input id="uMail" type="email" placeholder="nama@email.com" autocomplete="email" required></div></div><div class="fld"><label for="uWa">Nomor WhatsApp</label><div class="in"><input id="uWa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required ></div></div>
+<div class="fld"><label for="uAl">Alamat Utama</label><textarea id="uAl" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan"></textarea></div>
+<button class="btn" type="submit">Simpan Perubahan</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="bantuan" data-title="P-18 Bantuan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Bantuan</h2></div><p class="sub" style="margin-top:0">P-18 · MODUL AKUN</p>
+<p class="mini" style="margin:0 24px 10px">HUBUNGI PENJUAL</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin:0 20px">
+<a class="row" href="https://wa.me/62895428675392" target="_blank" rel="noopener"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg></div><div><small>WHATSAPP PEMESANAN</small><span style="font-size:15px;font-weight:500">0895428675392</span></div></a>
+<a class="row" href="https://instagram.com/_selerajajan" target="_blank" rel="noopener"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg></div><div><small>INSTAGRAM</small><span style="font-size:15px;font-weight:500">@_selerajajan</span></div></a></div>
+<p class="mini" style="margin:22px 24px 10px">PERTANYAAN UMUM</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin:0 20px 28px">
+<details class="faq"><summary>Bagaimana cara memesan?</summary><p>Pilih jajanan di Katalog, tambahkan ke keranjang, isi alamat, pilih metode pengambilan dan pembayaran, lalu konfirmasi pesanan.</p></details>
+<details class="faq"><summary>Metode pembayaran apa saja?</summary><p>Transfer bank, QRIS, atau bayar di tempat. Untuk transfer dan QRIS, unggah bukti pembayaran agar pesanan diverifikasi.</p></details>
+<details class="faq"><summary>Bagaimana memantau pesanan?</summary><p>Buka menu Riwayat &amp; Status di Beranda untuk melihat tahapan pesananmu.</p></details>
+<details class="faq"><summary>Ingin mengubah atau membatalkan pesanan?</summary><p>Hubungi penjual lewat WhatsApp secepatnya sebelum pesanan diproses.</p></details></div></section>
+
+<section class="scr" id="admin" data-title="D-01 Dashboard Admin">
+<div class="hd" style="height:190px"><div class="hello"><p class="eyebrow">D-01 · DASHBOARD ADMIN</p><h1 style="margin-top:12px">Halo, Admin</h1><p>Ringkasan pesanan dan penjualan.</p></div></div>
+<div class="stg" id="adStat"></div>
+<h2 class="sec" style="margin:24px 24px 12px">Pesanan Terbaru</h2><div class="ls" id="adNew"></div>
+<h2 class="sec" style="margin:26px 24px 12px">Menu</h2>
+<div class="tiles" style="padding-bottom:28px">
+<button class="tile" data-go="aprod"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></div><div>Kelola Produk<small>Tambah &amp; atur stok</small></div></button>
+<button class="tile" data-go="tmasuk"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg></div><div>Kelola Transaksi<small id="adTs">Pesanan masuk</small></div></button>
+<button class="tile" data-go="alap"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div>Laporan<small>Penjualan &amp; terlaris</small></div></button>
+<button class="tile out" id="askExitA"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg></div><div>5. Keluar<small>Akhiri sesi</small></div></button></div></section>
+
+<section class="scr" id="tmasuk" data-title="D-06 Pesanan Masuk"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Pesanan Masuk</h2></div><p class="sub" style="margin-top:0">D-06 · MODUL KELOLA TRANSAKSI</p>
+<div class="tabs" style="flex-wrap:wrap"><button class="cat on" data-tf="semua">Semua</button><button class="cat" data-tf="verif">Perlu verifikasi</button><button class="cat" data-tf="proses">Diproses</button><button class="cat" data-tf="selesai">Selesai</button></div>
+<div class="ls" id="tmList" style="padding-bottom:28px"></div></section>
+
+<section class="scr" id="tdetail" data-title="D-07 Detail Pesanan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Detail Pesanan</h2></div><p class="sub" style="margin-top:0">D-07 · MODUL KELOLA TRANSAKSI</p>
+<div id="tdBody" style="display:flex;flex-direction:column;gap:12px;margin:0 20px 28px"></div></section>
+
+<section class="scr" id="tverif" data-title="D-08 Verifikasi"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Verifikasi Pembayaran</h2></div><p class="sub" style="margin-top:0">D-08 · MODUL KELOLA TRANSAKSI</p>
+<div id="tvBody" style="display:flex;flex-direction:column;gap:12px;margin:0 20px 28px"></div></section>
+
+<section class="scr" id="tstatus" data-title="D-09 Ubah Status"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Ubah Status Pesanan</h2></div><p class="sub" style="margin-top:0">D-09 · MODUL KELOLA TRANSAKSI</p>
+<form class="fc" id="fStatus" novalidate><p class="mini" id="tsNo"></p><div id="tsOpts" style="display:flex;flex-direction:column;gap:10px"></div><button class="btn" type="submit">Simpan Status</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="aprod" data-title="D-02 Daftar Produk"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Daftar Produk</h2></div><p class="sub" style="margin-top:0">D-02 · MODUL KELOLA PRODUK</p>
+<div style="display:flex;gap:10px;margin:0 20px 14px"><button class="btn" style="flex:1;width:auto;height:50px;font-size:14px" data-go="atambah">+ Tambah Produk</button><button class="btn2" style="flex:0 0 auto" data-go="astok">Atur Stok</button></div>
+<div class="ls" id="apList" style="padding-bottom:28px"></div></section>
+
+<section class="scr" id="atambah" data-title="D-03 Tambah Produk"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Tambah Produk</h2></div><p class="sub" style="margin-top:0">D-03 · MODUL KELOLA PRODUK</p>
+<form class="fc" id="fTambah" novalidate><div class="fld"><label for="tN">Nama Produk</label><div class="in"><input id="tN" type="text" placeholder="Contoh: Serabi" required></div></div>
+<div class="fld"><label for="tK">Kategori</label><div class="in"><select id="tK"><option value="manis">Jajan Manis</option><option value="gurih">Jajan Gurih</option></select></div></div>
+<div class="fld"><label for="tP">Harga per buah (Rp)</label><div class="in"><input id="tP" type="number" min="500" step="500" inputmode="numeric" placeholder="3000" data-msg="Harga minimal Rp 500." required></div></div>
+<div class="fld"><label for="tS">Stok</label><div class="in"><input id="tS" type="number" min="0" step="1" inputmode="numeric" placeholder="50" data-msg="Stok tidak boleh negatif." required></div></div>
+<div class="fld"><label for="tD">Deskripsi singkat</label><div class="in"><input id="tD" type="text" placeholder="Contoh: Isi gula merah, balut kelapa" required></div></div>
+<div class="fld"><label for="tL">Deskripsi lengkap (opsional)</label><textarea id="tL" placeholder="Cerita rasa, bahan, atau cara penyajian"></textarea></div>
+<div class="fld"><label>Warna kartu produk</label><div class="clrs"><label class="clr"><input type="radio" name="tc" value="#7A9A52" aria-label="Warna #7A9A52"><span style="background:#7A9A52"></span></label><label class="clr"><input type="radio" name="tc" value="#B8863B" aria-label="Warna #B8863B"><span style="background:#B8863B"></span></label><label class="clr"><input type="radio" name="tc" value="#C98A2B" aria-label="Warna #C98A2B"><span style="background:#C98A2B"></span></label><label class="clr"><input type="radio" name="tc" value="#5E8B5A" aria-label="Warna #5E8B5A"><span style="background:#5E8B5A"></span></label><label class="clr"><input type="radio" name="tc" value="#A5633C" aria-label="Warna #A5633C"><span style="background:#A5633C"></span></label><label class="clr"><input type="radio" name="tc" value="#8E6B4A" aria-label="Warna #8E6B4A"><span style="background:#8E6B4A"></span></label><label class="clr"><input type="radio" name="tc" value="#B05A6B" aria-label="Warna #B05A6B"><span style="background:#B05A6B"></span></label><label class="clr"><input type="radio" name="tc" value="#6B7FA0" aria-label="Warna #6B7FA0"><span style="background:#6B7FA0"></span></label></div></div>
+<label class="opt" style="align-items:center"><input type="checkbox" id="tA" checked><div><b>Tersedia untuk dijual</b><span>Tampil di katalog dan bisa dipesan pelanggan.</span></div></label>
+<button class="btn" type="submit">Simpan Produk</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="aubah" data-title="D-04 Ubah Produk"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Ubah Produk</h2></div><p class="sub" style="margin-top:0">D-04 · MODUL KELOLA PRODUK</p>
+<form class="fc" id="fUbahP" novalidate><div class="fld"><label for="uN">Nama Produk</label><div class="in"><input id="uN" type="text" placeholder="Contoh: Serabi" required></div></div>
+<div class="fld"><label for="uK">Kategori</label><div class="in"><select id="uK"><option value="manis">Jajan Manis</option><option value="gurih">Jajan Gurih</option></select></div></div>
+<div class="fld"><label for="uP">Harga per buah (Rp)</label><div class="in"><input id="uP" type="number" min="500" step="500" inputmode="numeric" placeholder="3000" data-msg="Harga minimal Rp 500." required></div></div>
+<div class="fld"><label for="uS">Stok</label><div class="in"><input id="uS" type="number" min="0" step="1" inputmode="numeric" placeholder="50" data-msg="Stok tidak boleh negatif." required></div></div>
+<div class="fld"><label for="uD">Deskripsi singkat</label><div class="in"><input id="uD" type="text" placeholder="Contoh: Isi gula merah, balut kelapa" required></div></div>
+<div class="fld"><label for="uL">Deskripsi lengkap (opsional)</label><textarea id="uL" placeholder="Cerita rasa, bahan, atau cara penyajian"></textarea></div>
+<div class="fld"><label>Warna kartu produk</label><div class="clrs"><label class="clr"><input type="radio" name="uc" value="#7A9A52" aria-label="Warna #7A9A52"><span style="background:#7A9A52"></span></label><label class="clr"><input type="radio" name="uc" value="#B8863B" aria-label="Warna #B8863B"><span style="background:#B8863B"></span></label><label class="clr"><input type="radio" name="uc" value="#C98A2B" aria-label="Warna #C98A2B"><span style="background:#C98A2B"></span></label><label class="clr"><input type="radio" name="uc" value="#5E8B5A" aria-label="Warna #5E8B5A"><span style="background:#5E8B5A"></span></label><label class="clr"><input type="radio" name="uc" value="#A5633C" aria-label="Warna #A5633C"><span style="background:#A5633C"></span></label><label class="clr"><input type="radio" name="uc" value="#8E6B4A" aria-label="Warna #8E6B4A"><span style="background:#8E6B4A"></span></label><label class="clr"><input type="radio" name="uc" value="#B05A6B" aria-label="Warna #B05A6B"><span style="background:#B05A6B"></span></label><label class="clr"><input type="radio" name="uc" value="#6B7FA0" aria-label="Warna #6B7FA0"><span style="background:#6B7FA0"></span></label></div></div>
+<label class="opt" style="align-items:center"><input type="checkbox" id="uA" checked><div><b>Tersedia untuk dijual</b><span>Tampil di katalog dan bisa dipesan pelanggan.</span></div></label>
+<button class="btn" type="submit">Simpan Perubahan</button></form><div style="height:28px;flex-shrink:0"></div></section>
+
+<section class="scr" id="astok" data-title="D-05 Atur Stok"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Atur Stok &amp; Ketersediaan</h2></div><p class="sub" style="margin-top:0">D-05 · MODUL KELOLA PRODUK</p>
+<p style="margin:0 24px 12px;font-size:13px;line-height:1.5;color:var(--mid)">Perubahan langsung tersimpan dan terlihat di katalog pelanggan.</p>
+<div class="ls" id="asList" style="padding-bottom:28px"></div></section>
+
+<section class="scr" id="alap" data-title="D-10 Laporan Penjualan"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Laporan Penjualan</h2></div><p class="sub" style="margin-top:0">D-10 · MODUL LAPORAN</p><div class="tabs"><button class="cat on" data-lt="alap">Penjualan</button><button class="cat " data-lt="alaris">Terlaris</button></div>
+<div id="alBody" style="display:flex;flex-direction:column;gap:12px;margin:0 20px 28px"></div></section>
+
+<section class="scr" id="alaris" data-title="D-11 Produk Terlaris"><div class="tb"><button class="back2" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A2C1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 style="font-size:21px;flex:1">Produk Terlaris</h2></div><p class="sub" style="margin-top:0">D-11 · MODUL LAPORAN</p><div class="tabs"><button class="cat " data-lt="alap">Penjualan</button><button class="cat on" data-lt="alaris">Terlaris</button></div>
+<div id="arBody" style="display:flex;flex-direction:column;gap:10px;margin:0 20px 28px"></div></section>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h2 id="dt">Akhiri sesi?</h2><p>Mau keluar dari akun atau kembali ke Beranda?</p><button class="btn" id="doExit">Ya, keluar</button><button class="btn2" id="stay" style="width:100%">Tidak, kembali ke Beranda</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div class="dock" id="dock"></div>
+<p id="ver" style="margin:0;font-size:11px;color:#8A6F5A">Versi 11 · splash &amp; logo diperbaiki</p>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('img[data-logo]').forEach(i=>{i.src='data:image/jpeg;base64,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'});
+const scr=$$('.scr'),order=['splash','profil','login','daftar','lupa','beranda','katalog','cari','detail','keranjang','alamat','metode','checkout','bayar','instruksi','bukti','konfirmasi','riwayat','pesanan','ulasan','akun','ubahprofil','bantuan','admin','tmasuk','tdetail','tverif','tstatus','aprod','atambah','aubah','astok','alap','alaris'];
+let cur='splash',timer,tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+const hist=[];
+const PAR={ubahprofil:'akun',bantuan:'akun',ulasan:'pesanan',alamat:'keranjang',metode:'alamat',checkout:'metode',bayar:'checkout',instruksi:'bayar',bukti:'instruksi',riwayat:'beranda',akun:'beranda',katalog:'beranda',tmasuk:'admin',tdetail:'tmasuk',tverif:'tdetail',tstatus:'tdetail',aprod:'admin',astok:'aprod',atambah:'aprod',aubah:'aprod',alap:'admin',alaris:'admin'};
+function ret(id){const i=hist.lastIndexOf(id);if(i>=0)hist.length=i;go(id,true)}
+function back(){if(PAR[cur]){ret(PAR[cur]);return}go(hist.pop()||'beranda',true)}
+function go(id,bk){
+  if(!bk&&cur&&cur!==id)hist.push(cur);
+  if(id==='login'||id==='splash'||id==='beranda'||id==='admin')hist.length=0;
+  clearInterval(timer);cur=id;
+  scr.forEach(s=>{s.classList.toggle('on',s.id===id);if(s.id===id)s.scrollTop=0});
+  $$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  if(id==='splash')runSplash();
+}
+function runSplash(){
+  let p=0;$('#bar').style.width='0%';
+  timer=setInterval(()=>{p+=2;$('#bar').style.width=p+'%';if(p>=100){clearInterval(timer);go('profil')}},55);
+}
+$('#dock').innerHTML=order.map(id=>`<button data-go="${id}">${$('#'+id).dataset.title}</button>`).join('');
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const y=e.target.closest('[data-eye]');if(y){const i=$('#'+y.dataset.eye),s=i.type==='password';i.type=s?'text':'password';y.setAttribute('aria-label',s?'Sembunyikan kata sandi':'Tampilkan kata sandi')}
+});
+$('#splash').addEventListener('click',()=>go('profil'));
+function valid(f){return ok(f)}
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();if(!valid(e.target))return;
+  const em=$('#lEmail').value.trim().toLowerCase();
+  if(em==='admin123@gmail.com'){
+    if($('#lPw').value==='@DMIN321'){e.target.reset();go('admin');return}
+    const fl=$('#lPw').closest('.fld');let m=fl.querySelector('.em');if(!m){m=document.createElement('p');m.className='em';m.setAttribute('role','alert');fl.appendChild(m)}
+    fl.classList.add('err');m.textContent='Kata sandi admin salah.';m.style.display='block';$('#lPw').focus();toast('Kata sandi admin salah.');return}
+  const n=$('#lEmail').value.split('@')[0].replace(/[^a-zA-Z]/g,'');
+  $('#nm').textContent=n?n[0].toUpperCase()+n.slice(1).toLowerCase():'Pelanggan';U.email=$('#lEmail').value;U.nama=n?$('#nm').textContent:'';
+  e.target.reset();go('beranda')});
+$('#fDaftar').addEventListener('submit',e=>{e.preventDefault();if(!valid(e.target))return;
+  if($('#dPw').value.length<6){toast('Kata sandi minimal 6 karakter.');return}
+  if($('#dPw').value!==$('#dPw2').value){toast('Konfirmasi kata sandi belum sama.');return}
+  e.target.reset();go('login');toast('Akun berhasil dibuat. Silakan masuk.')});
+$('#fLupa').addEventListener('submit',e=>{e.preventDefault();if(!valid(e.target))return;
+  $('#okMail').textContent=$('#rEmail').value;e.target.style.display='none';$('#okLupa').style.display='flex'});
+$$('[data-go="lupa"]').forEach(b=>b.addEventListener('click',()=>{$('#fLupa').style.display='flex';$('#okLupa').style.display='none'}));
+
+let cat='semua',cart=0;
+function filt(){const q=$('#q').value.trim().toLowerCase();let n=0;
+  $$('.pc').forEach(c=>{const ok=(cat==='semua'||c.dataset.k===cat)&&c.dataset.n.includes(q);c.style.display=ok?'':'none';if(ok)n++});
+  $('#empty').style.display=n?'none':'block'}
+$('#q').addEventListener('input',filt);
+$$('.cat').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$$('.cat').forEach(x=>x.classList.toggle('on',x===b));filt()}));
+
+$$('[data-menu]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.menu==='Katalog')go('katalog');else if(b.dataset.menu==='Pemesanan')go('keranjang');else if(b.dataset.menu==='Riwayat & Status')go('riwayat');else if(b.dataset.menu==='Akun')go('akun');else toast('Modul '+b.dataset.menu.replace('&amp;','&')+' ada di layar berikutnya.')}));
+const dlg=$('#dlg');
+$('#askExit').addEventListener('click',()=>{$('#stay').textContent='Tidak, kembali ke Beranda';dlg.classList.add('on')});
+$('#stay').addEventListener('click',()=>dlg.classList.remove('on'));
+$('#doExit').addEventListener('click',()=>{dlg.classList.remove('on');for(const k in C)delete C[k];upd();go('login');toast('Kamu sudah keluar. Sampai jumpa!')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+const P=[
+{n:'Klepon',k:'manis',d:'Isi gula merah, balut kelapa',p:3000,c:'#7A9A52',l:'Bola ketan hijau beraroma pandan dengan isi gula merah cair yang meletup di mulut, digulingkan di kelapa parut.'},
+{n:'Lemper',k:'gurih',d:'Ketan isi ayam suwir',p:4000,c:'#B8863B',l:'Ketan gurih berisi ayam suwir berbumbu, dibungkus daun pisang dan dikukus hingga harum.'},
+{n:'Onde-onde',k:'manis',d:'Wijen renyah isi kacang hijau',p:3500,c:'#C98A2B',l:'Kulit ketan berbalut wijen yang renyah di luar, lembut dan manis dengan isian kacang hijau.'},
+{n:'Dadar Gulung',k:'manis',d:'Kulit hijau, isi kelapa manis',p:3000,c:'#5E8B5A',l:'Kulit dadar tipis berwarna hijau pandan, digulung dengan isian kelapa parut dan gula merah.'},
+{n:'Risoles',k:'gurih',d:'Isi sayur dan telur',p:5000,c:'#A5633C',l:'Kulit tipis digulung isian sayur dan telur, dibalut tepung roti lalu digoreng renyah.'},
+{n:'Nagasari',k:'manis',d:'Pisang berbalut tepung beras',p:3500,c:'#8E6B4A',l:'Pisang yang dibalut adonan tepung beras berkuah santan, dikukus dalam daun pisang.'},
+{n:'Lumpia',k:'gurih',d:'Isi rebung dan ayam',p:6000,c:'#9A5B34',l:'Kulit tipis berisi rebung dan ayam, digoreng garing, nikmat disantap hangat.'},
+{n:'Kue Lapis',k:'manis',d:'Berlapis lembut warna-warni',p:3000,c:'#B05A6B',l:'Kue kukus berlapis-lapis yang kenyal dan manis, cantik untuk hantaran maupun teman teh.'}];
+const rp=n=>'Rp '+n.toLocaleString('id-ID'),find=n=>P.find(x=>x.n===n);
+const off=x=>!x.a||x.s<=0;
+const row=x=>`<div class="lr ${off(x)?'hab':''}" data-open="${x.n}"><div class="sw" style="background:${x.c}">${x.n[0]}</div><div class="lt"><b>${x.n}</b><span>${x.d}</span><i>${off(x)?'Stok habis':rp(x.p)+(x.s<=5?' · sisa '+x.s:'')}</i></div><button class="add" aria-label="Tambah ${x.n} ke keranjang" data-add="${x.n}" ${off(x)?'disabled':''}>+</button></div>`;
+let kc='semua',prod=P[0],qty=1;P.forEach(x=>{x.s=40;x.a=true});
+function renderK(){
+  $('#kList').innerHTML=[['manis','Jajan Manis'],['gurih','Jajan Gurih']].filter(g=>kc==='semua'||kc===g[0]).map(g=>{const a=P.filter(x=>x.k===g[0]);return `<h2 class="sec" style="margin:22px 24px 12px">${g[1]} <small style="font:500 13px 'DM Sans',sans-serif;color:var(--soft)">· ${a.length} jajanan</small></h2><div class="ls">${a.map(row).join('')}</div>`}).join('');
+}
+function renderC(){
+  const q=$('#cq').value.trim().toLowerCase(),a=q?P.filter(x=>(x.n+' '+x.d+' '+x.k).toLowerCase().includes(q)):[];
+  $('#cList').innerHTML=a.map(row).join('');
+  $('#cn').textContent=q?a.length+' HASIL UNTUK “'+q.toUpperCase()+'”':'';
+  $('#cEmpty').style.display=q&&!a.length?'block':'none';
+}
+function renderD(){
+  $('#dtHero').style.background='linear-gradient(160deg,'+prod.c+',#4A2C1D)';
+  $('#dtL').textContent=prod.n[0];$('#dtName').textContent=prod.n;$('#dtCat').textContent=prod.k==='manis'?'Jajan Manis':'Jajan Gurih';
+  $('#dtPrice').textContent=rp(prod.p)+' / buah'+(prod.a&&prod.s>0&&prod.s<=5?' · sisa '+prod.s:'');$('#dtDesc').textContent=prod.l;$('#dtQty').textContent=qty;const out=off(prod);$('#dtAdd').disabled=out;$('#dtAdd').innerHTML=out?'Stok habis':'Tambah ke Keranjang · '+rp(prod.p*qty);
+  $('#dtWa').href='https://wa.me/62895428675392?text='+encodeURIComponent('Halo Selera Jajan, saya mau tanya tentang '+prod.n);
+}
+function openD(n){prod=find(n);qty=1;renderD();go('detail')}
+$('#sug').innerHTML=['klepon','lemper','risoles','lapis'].map(w=>`<button class="cat" data-sug="${w}">${w}</button>`).join('');
+$$('.pc').forEach(c=>{c.dataset.open=c.querySelector('b').textContent;c.style.cursor='pointer'});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){if(!canAdd(a.dataset.add,1))return;addC(a.dataset.add,1);toast(a.dataset.add+' ditambahkan ke keranjang ('+cnt()+' item).');return}
+  if(e.target.closest('[data-back]')){back();return}
+  const o=e.target.closest('[data-open]');if(o){openD(o.dataset.open);return}
+  const k=e.target.closest('[data-kc]');if(k){kc=k.dataset.kc;$$('[data-kc]').forEach(x=>x.classList.toggle('on',x===k));renderK();return}
+  const g=e.target.closest('[data-sug]');if(g){$('#cq').value=g.dataset.sug;renderC()}
+});
+$('#cq').addEventListener('input',renderC);
+$('#qm').addEventListener('click',()=>{if(qty>1){qty--;renderD()}});
+$('#qp').addEventListener('click',()=>{if(qty<Math.min(99,prod.s)){qty++;renderD()}});
+$('#dtAdd').addEventListener('click',()=>{if(!canAdd(prod.n,qty))return;addC(prod.n,qty);toast(qty+' '+prod.n+' ditambahkan ke keranjang ('+cnt()+' item).')});
+const _go=go,RN={keranjang:renderCart,checkout:renderCo,instruksi:renderIn,konfirmasi:renderKo,alamat:prefill,riwayat:renderRw,pesanan:renderDt,ulasan:renderUl,akun:renderAk,ubahprofil:renderUb,admin:renderAd,tmasuk:renderTm,tdetail:renderTd,tverif:renderTv,tstatus:renderTs,aprod:renderAp,atambah:()=>fillF('t',null),aubah:()=>fillF('u',curP),astok:renderAs,alap:renderAl,alaris:renderAr,beranda:renderBer,katalog:renderK,detail:renderD,cari:renderC};go=function(id,bk){_go(id,bk);if(id==='cari')setTimeout(()=>$('#cq').focus(),380);if(RN[id])RN[id]()};
+renderK();renderD();
+const C={},ord={mt:'antar',by:'transfer'};
+const cnt=()=>Object.values(C).reduce((a,b)=>a+b,0),sub=()=>Object.entries(C).reduce((t,[n,q])=>t+find(n).p*q,0),ongkir=()=>ord.mt==='antar'?5000:0;
+function upd(){const c=cnt();$$('.cb').forEach(b=>{b.textContent=c;b.style.display=c?'flex':'none'})}
+function addC(n,q){C[n]=(C[n]||0)+q;if(C[n]<=0)delete C[n];upd()}
+const tgl=d=>d?new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'-';
+const BYN={transfer:'Transfer Bank',qris:'QRIS',cod:'Bayar di Tempat'};
+function renderCart(){
+  const e=Object.entries(C);
+  $('#kr').innerHTML=e.length?e.map(([n,q])=>{const x=find(n);return `<div class="lr" style="cursor:default"><div class="sw" style="background:${x.c}">${n[0]}</div><div class="lt"><b>${n}</b><span>${rp(x.p)} / buah</span><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="stp" style="gap:8px"><button data-cq="${n}|-1" aria-label="Kurangi ${n}" style="width:38px;height:38px">−</button><b style="font-size:16px;min-width:24px">${q}</b><button data-cq="${n}|1" aria-label="Tambah ${n}" style="width:38px;height:38px">+</button></div><i style="margin-left:auto;font-style:normal;font-weight:700;font-size:14px">${rp(x.p*q)}</i></div></div></div>`}).join('')+`<div class="fc" style="margin:6px 0 0;gap:10px"><div class="sr"><span>Subtotal (${cnt()} item)</span><b style="color:var(--brown)">${rp(sub())}</b></div></div>`
+  :`<div class="fc" style="align-items:center;text-align:center;gap:12px"><h2 style="font-size:20px">Keranjangmu masih kosong</h2><p style="margin:0;font-size:14px;color:var(--mid);line-height:1.55">Yuk pilih jajan pasar favoritmu dulu.</p><button class="btn2" data-go="katalog">Lihat Katalog</button></div>`;
+  $('#toAlamat').disabled=!e.length;
+}
+function prefill(){if(!$('#aNama').value)$('#aNama').value=U.nama;if(!$('#aWa').value)$('#aWa').value=U.wa;if(!$('#aAl').value)$('#aAl').value=U.alamat}
+function renderCo(){
+  const e=Object.entries(C),ant=ord.mt==='antar';
+  $('#co').innerHTML=`<div class="fc" style="margin:0;gap:10px"><p class="mini">RINGKASAN PESANAN</p>${e.map(([n,q])=>`<div class="sr"><span>${q}× ${n}</span><span>${rp(find(n).p*q)}</span></div>`).join('')||'<p style="margin:0;font-size:14px;color:var(--mid)">Keranjang kosong.</p>'}</div>
+<div class="fc" style="margin:0;gap:8px"><p class="mini">PENERIMA</p><b style="font-size:14px">${ord.nama||'-'} · ${ord.wa||'-'}</b><span style="font-size:13px;line-height:1.5;color:var(--mid)">${ant?(ord.alamat||'-'):'Diambil di toko: Jl. Brotojoyo Timur II No.45, Kel. Panggung Kidul, Kec. Semarang Utara'}</span></div>
+<div class="fc" style="margin:0;gap:8px"><p class="mini">METODE</p><b style="font-size:14px">${ant?'Diantar ke alamat':'Ambil sendiri'}</b><span style="font-size:13px;color:var(--mid)">${tgl(ord.tgl)}</span></div>
+<div class="fc" style="margin:0;gap:10px"><div class="sr"><span>Subtotal</span><span>${rp(sub())}</span></div><div class="sr"><span>Ongkir</span><span>${ongkir()?rp(ongkir()):'Gratis'}</span></div><div class="sr t"><span>Total</span><span>${rp(sub()+ongkir())}</span></div></div>`;
+}
+function qr(){let r='',h=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const a=Math.min(x%14,y%14>6?y-14:y),b=x>13?x-14:x,yy=y>13?y-14:y;on=b===0||b===6||yy===0||yy===6||(b>1&&b<5&&yy>1&&yy<5)}else on=((x*7+y*13+x*y)%5)<2;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 23 23" width="190" height="190" fill="#4A2C1D" aria-label="Kode QRIS contoh" style="background:#fff;border-radius:14px;padding:8px">${r}</svg>`}
+function renderIn(){
+  const q=ord.by==='qris',t=rp(sub()+ongkir());
+  $('#inBody').innerHTML=`<div class="sr t" style="border:0;padding:0"><span>Total bayar</span><span>${t}</span></div><p style="margin:0;font-size:13px;color:var(--soft)">Selesaikan pembayaran dalam 24 jam.</p>`+
+  (q?`<div style="display:flex;justify-content:center">${qr()}</div>`:`<p class="mini">TRANSFER KE REKENING</p><div class="acc"><div><span style="font-size:12px;color:var(--soft)">Bank contoh · a.n. Selera Jajan</span><br><b id="rek">1234567890</b></div><button class="btn2" id="cp" style="min-height:40px;padding:0 14px">Salin</button></div>`)+
+  `<p class="mini">LANGKAH</p><ol class="steps">${q?'<li>Buka aplikasi bank atau e-wallet.</li><li>Pilih menu scan QRIS dan arahkan ke kode di atas.</li><li>Pastikan nominal sesuai, lalu bayar.</li>':'<li>Buka aplikasi mobile banking atau ATM.</li><li>Transfer sesuai total ke rekening di atas.</li>'}<li>Simpan bukti, lalu tekan “Saya Sudah Membayar”.</li></ol><p style="margin:0;font-size:12px;color:var(--soft)">Nomor rekening dan QR hanyalah contoh untuk prototype.</p>`;
+  const c=$('#cp');if(c)c.onclick=()=>{try{navigator.clipboard.writeText($('#rek').textContent)}catch(_){}toast('Nomor rekening disalin.')};
+}
+function renderKo(){
+  if(!ord.no){ord.no='SJ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(100+Math.random()*900);if(cnt()){curO={no:ord.no,items:Object.entries(C).map(([n,q])=>[n,q,find(n).p]),at:new Date().toISOString().slice(0,10),sub:sub(),ongkir:ongkir(),mt:ord.mt,tgl:ord.tgl,by:ord.by,nama:ord.nama,wa:ord.wa,alamat:ord.alamat,status:ord.by==='cod'?1:0,review:null,proof:ord.by==='cod'?null:(ord.proof||null)};ORD.unshift(curO);curO.items.forEach(([n,q])=>{const x=find(n);if(x)x.s=Math.max(0,x.s-q)})}}
+  const cod=ord.by==='cod',tot=rp(sub()+ongkir());
+  $('#koSub').textContent=cod?'Terima kasih! Pesananmu akan segera diproses penjual. Siapkan pembayaran tunai saat pesanan tiba.':'Terima kasih! Bukti pembayaranmu sudah terkirim dan sedang menunggu verifikasi penjual.';
+  $('#koBody').innerHTML=`<div class="sr"><span>Nomor pesanan</span><b style="color:var(--brown)">${ord.no}</b></div><div class="sr"><span>Status</span><b style="color:var(--brown)">${cod?'Diproses':'Menunggu verifikasi'}</b></div><div class="sr"><span>Pembayaran</span><span>${BYN[ord.by]}</span></div><div class="sr"><span>${ord.mt==='antar'?'Diantar':'Diambil'}</span><span style="text-align:right">${tgl(ord.tgl)}</span></div><div class="sr t"><span>Total</span><span>${tot}</span></div>`;
+  $('#koWa').href='https://wa.me/62895428675392?text='+encodeURIComponent('Halo Selera Jajan, saya sudah memesan dengan nomor '+ord.no);
+}
+function ok(f){let first=null,miss=[];
+  f.querySelectorAll('[required]').forEach(el=>{const fl=el.closest('.fld');if(!fl)return;let em=fl.querySelector('.em');if(!em){em=document.createElement('p');em.className='em';em.setAttribute('role','alert');fl.appendChild(em)}
+    const empty=!el.value.trim(),bad=!el.checkValidity()||empty||(el.type==='tel'&&el.value.replace(/\D/g,'').length<9);
+    fl.classList.toggle('err',bad);em.style.display=bad?'block':'none';
+    if(bad){em.textContent=empty?'Wajib diisi.':(el.dataset.msg||(el.type==='email'?'Format email belum benar.':'Isian belum sesuai.'));miss.push(fl.querySelector('label').textContent);first=first||el}});
+  let sm=f.querySelector('.esum');
+  if(first){if(!sm){sm=document.createElement('p');sm.className='em esum';sm.setAttribute('role','alert');f.insertBefore(sm,f.querySelector('[type=submit]'))}
+    sm.textContent='Belum lengkap: '+miss.join(', ')+'.';first.focus();first.scrollIntoView({block:'center',behavior:'smooth'});toast('Lengkapi data yang bertanda merah dulu ya.');return false}
+  if(sm)sm.remove();return true}
+document.addEventListener('input',e=>{const fl=e.target.closest&&e.target.closest('.fld');if(fl&&fl.classList.contains('err')){fl.classList.remove('err');const m=fl.querySelector('.em');if(m)m.style.display='none'}});
+document.addEventListener('click',e=>{const q=e.target.closest('[data-cq]');if(q){const[n,d]=q.dataset.cq.split('|');if(+d>0&&!canAdd(n,1))return;addC(n,+d);renderCart()}});
+$('#toAlamat').addEventListener('click',()=>{if(cnt())go('alamat')});
+$('#fAlamat').addEventListener('submit',e=>{e.preventDefault();if(!ok(e.target))return;ord.nama=$('#aNama').value;ord.wa=$('#aWa').value;ord.alamat=$('#aAl').value+($('#aCat').value?' ('+$('#aCat').value+')':'');go('metode')});
+$('#mTgl').min=new Date().toISOString().slice(0,10);
+$('#fMetode').addEventListener('submit',e=>{e.preventDefault();if(!ok(e.target))return;ord.mt=e.target.querySelector('input[name=mt]:checked').value;ord.tgl=$('#mTgl').value;go('checkout')});
+$('#fBayar').addEventListener('submit',e=>{e.preventDefault();ord.by=e.target.querySelector('input[name=by]:checked').value;ord.no='';go(ord.by==='cod'?'konfirmasi':'instruksi')});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{ord.proof=r.result;$('#drop').innerHTML=`<img src="${r.result}" alt="Pratinjau bukti pembayaran"><span>Ketuk untuk mengganti foto</span>`;$('#sendProof').disabled=false};r.readAsDataURL(f)});
+$('#fBukti').addEventListener('submit',e=>{e.preventDefault();if($('#sendProof').disabled)return;go('konfirmasi')});
+$('#koHome').addEventListener('click',()=>{for(const k in C)delete C[k];ord.no='';ord.proof=null;upd();go('beranda');toast('Terima kasih sudah memesan!')});
+upd();
+const U={nama:'',wa:'',email:'',alamat:''};
+const ORD=[{no:'SJ-261120-001',items:[['Klepon',10,3000],['Lemper',5,4000]],sub:50000,ongkir:0,mt:'ambil',tgl:'2026-11-20',by:'cod',nama:'Pesanan contoh',wa:'',alamat:'',status:3,review:null,sample:true,at:'2026-11-20'}];
+let curO=ORD[0],rt='jalan',rate=0;
+const stL=o=>['Menunggu verifikasi','Diproses',o.mt==='antar'?'Sedang diantar':'Siap diambil','Selesai'],itx=o=>o.items.map(([n,q])=>q+'× '+n).join(', ');
+const chip=o=>o.rejected?'<span class="ch rej">Pembayaran ditolak</span>':`<span class="ch ${o.status===3?'ok':''}">${stL(o)[o.status]}</span>`;
+function renderRw(){
+  $$('[data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===rt));
+  const a=ORD.filter(o=>rt==='selesai'?o.status===3:o.status<3);
+  $('#rwList').innerHTML=a.length?a.map(o=>`<div class="lr" data-ord="${o.no}" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:14px">${o.no}</b>${chip(o)}</div><span style="font-size:13px;color:var(--mid);line-height:1.5">${itx(o)}</span><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--soft)"><span>${tgl(o.tgl)}</span><b style="color:var(--brown);font-size:14px">${rp(o.sub+o.ongkir)}</b></div></div>`).join(''):`<div class="fc" style="margin:0;align-items:center;text-align:center"><h2 style="font-size:19px">${rt==='selesai'?'Belum ada pesanan selesai':'Tidak ada pesanan berlangsung'}</h2><p style="margin:0;font-size:14px;color:var(--mid)">Yuk pesan jajan pasar favoritmu.</p><button class="btn2" data-go="katalog">Lihat Katalog</button></div>`;
+}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function renderDt(){
+  const o=curO,L=stL(o);
+  $('#dp').innerHTML=`<div class="fc" style="margin:0;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${o.no}</b>${chip(o)}</div><span style="font-size:13px;color:var(--soft)">${o.sample?'Pesanan contoh · ':''}${tgl(o.tgl)}</span></div>
+<div class="fc" style="margin:0;gap:12px"><p class="mini">STATUS PESANAN</p><ul class="tl">${L.map((t,i)=>`<li class="${i<=o.status?'d':''}">${t}</li>`).join('')}</ul></div>
+<div class="fc" style="margin:0;gap:10px"><p class="mini">RINCIAN</p>${o.items.map(([n,q,p])=>`<div class="sr"><span>${q}× ${n}</span><span>${rp((p||0)*q)}</span></div>`).join('')}<div class="sr"><span>Ongkir</span><span>${o.ongkir?rp(o.ongkir):'Gratis'}</span></div><div class="sr t"><span>Total</span><span>${rp(o.sub+o.ongkir)}</span></div><span style="font-size:12.5px;color:var(--soft)">${BYN[o.by]} · ${o.mt==='antar'?'Diantar':'Ambil sendiri'}</span></div>
+${o.review?`<div class="fc" style="margin:0;gap:6px"><p class="mini">ULASANMU</p><b style="font-size:22px;color:var(--gold);letter-spacing:2px">${stars(o.review.r)}</b>${o.review.t?`<span style="font-size:14px;line-height:1.55;color:var(--mid)">${o.review.t}</span>`:''}</div>`:''}
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">${o.status===3&&!o.review?'<button class="btn" data-go="ulasan">Beri Ulasan &amp; Rating</button>':''}<a class="btn2" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/62895428675392?text=${encodeURIComponent('Halo Selera Jajan, saya mau tanya pesanan '+o.no)}">Hubungi Penjual</a>${o.status<3?'<button class="btn2" id="adv" style="width:100%;border-style:dashed">Demo: majukan status pesanan</button>':''}</div>`;
+}
+function renderUl(){rate=curO.review?curO.review.r:0;$('#ulNo').textContent='PESANAN '+curO.no;$('#ulT').value=curO.review?curO.review.t:'';paintStars()}
+function paintStars(){$$('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.star<=rate))}
+function renderAk(){const n=U.nama||'Pelanggan';$('#avA').textContent=n[0].toUpperCase();$('#akNm').textContent=n;$('#akMail').textContent=U.email;$('#akWa').textContent=U.wa||'Belum diisi';$('#akAl').textContent=U.alamat||'Belum diisi';$('#akCnt').textContent=ORD.filter(o=>!o.sample).length+' pesanan'}
+function renderUb(){$('#uNama').value=U.nama;$('#uMail').value=U.email;$('#uWa').value=U.wa;$('#uAl').value=U.alamat;$$('#fUbah .fld').forEach(f=>f.classList.remove('err'));$$('#fUbah .em').forEach(m=>m.style.display='none')}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-rt]');if(t){rt=t.dataset.rt;renderRw();return}
+  const o=e.target.closest('[data-ord]');if(o){curO=ORD.find(x=>x.no===o.dataset.ord);go('pesanan');return}
+  const st=e.target.closest('[data-star]');if(st){rate=+st.dataset.star;paintStars();return}
+  if(e.target.closest('#adv')){if(curO.status<3){curO.status++;renderDt();toast('Status: '+stL(curO)[curO.status])}}
+});
+$('#fUlasan').addEventListener('submit',e=>{e.preventDefault();if(!rate){toast('Pilih jumlah bintang dulu ya.');return}curO.review={r:rate,t:$('#ulT').value.trim()};toast('Terima kasih atas ulasanmu!');ret('pesanan')});
+$('#fUbah').addEventListener('submit',e=>{e.preventDefault();if(!ok(e.target))return;U.nama=$('#uNama').value.trim();U.wa=$('#uWa').value.trim();U.email=$('#uMail').value.trim();U.alamat=$('#uAl').value.trim();$('#nm').textContent=U.nama.split(' ')[0]||'Pelanggan';toast('Profil berhasil disimpan.');ret('akun')});
+$('#koSt').addEventListener('click',()=>{if(curO)go('pesanan')});
+let curA=ORD[0],tf='semua';
+const wal=n=>{n=(n||'').replace(/\D/g,'');return n.startsWith('0')?'62'+n.slice(1):n};
+const tot=o=>o.sub+o.ongkir,isV=o=>o.status===0&&!o.rejected;
+const aRow=o=>`<div class="lr" data-aord="${o.no}" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:14px">${o.no}</b>${chip(o)}</div><span style="font-size:13px;color:var(--mid);line-height:1.5"><b>${o.nama||'-'}</b> · ${itx(o)}</span><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--soft)"><span>${tgl(o.tgl)}</span><b style="color:var(--brown);font-size:14px">${rp(tot(o))}</b></div></div>`;
+function renderAd(){
+  const v=ORD.filter(isV).length,p=ORD.filter(o=>o.status>0&&o.status<3).length,d=ORD.filter(o=>o.status===3),inc=d.reduce((t,o)=>t+tot(o),0);
+  $('#adStat').innerHTML=[['PERLU VERIFIKASI',v],['DIPROSES',p],['SELESAI',d.length],['PENDAPATAN',rp(inc)]].map(([l,n])=>`<div class="stat"><small>${l}</small><b>${n}</b></div>`).join('');
+  $('#adNew').innerHTML=ORD.slice(0,3).map(aRow).join('');
+  $('#adTs').textContent=v?v+' perlu verifikasi':'Pesanan masuk';
+}
+function renderTm(){
+  $$('[data-tf]').forEach(b=>b.classList.toggle('on',b.dataset.tf===tf));
+  const a=ORD.filter(o=>tf==='semua'||(tf==='verif'&&isV(o))||(tf==='proses'&&o.status>0&&o.status<3)||(tf==='selesai'&&o.status===3));
+  $('#tmList').innerHTML=a.length?a.map(aRow).join(''):'<div class="fc" style="margin:0;align-items:center;text-align:center"><h2 style="font-size:19px">Tidak ada pesanan</h2><p style="margin:0;font-size:14px;color:var(--mid)">Belum ada pesanan pada filter ini.</p></div>';
+}
+function renderTd(){
+  const o=curA,ant=o.mt==='antar',w=wal(o.wa);
+  $('#tdBody').innerHTML=`<div class="fc" style="margin:0;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${o.no}</b>${chip(o)}</div><span style="font-size:13px;color:var(--soft)">${o.sample?'Pesanan contoh · ':''}${tgl(o.tgl)}</span></div>
+<div class="fc" style="margin:0;gap:8px"><p class="mini">PELANGGAN</p><b style="font-size:14px">${o.nama||'-'}${o.wa?' · '+o.wa:''}</b><span style="font-size:13px;line-height:1.5;color:var(--mid)">${ant?(o.alamat||'-'):'Ambil sendiri di toko'}</span></div>
+<div class="fc" style="margin:0;gap:10px"><p class="mini">PESANAN</p>${o.items.map(([n,q,p])=>`<div class="sr"><span>${q}× ${n}</span><span>${rp((p||0)*q)}</span></div>`).join('')}<div class="sr"><span>Ongkir</span><span>${o.ongkir?rp(o.ongkir):'Gratis'}</span></div><div class="sr t"><span>Total</span><span>${rp(tot(o))}</span></div><span style="font-size:12.5px;color:var(--soft)">${BYN[o.by]} · ${ant?'Diantar':'Ambil sendiri'}</span></div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><button class="btn" data-go="tverif">Verifikasi Pembayaran</button><button class="btn2" data-go="tstatus" style="width:100%">Ubah Status Pesanan</button>${w?`<a class="btn2" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent('Halo, pesanan Anda '+o.no+' di Selera Jajan')}">Hubungi Pelanggan</a>`:''}</div>`;
+}
+function renderTv(){
+  const o=curA,cod=o.by==='cod';
+  $('#tvBody').innerHTML=`<div class="fc" style="margin:0;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${o.no}</b>${chip(o)}</div><div class="sr"><span>Metode</span><span>${BYN[o.by]}</span></div><div class="sr t"><span>Tagihan</span><span>${rp(tot(o))}</span></div></div>`+
+  (cod?'<div class="fc" style="margin:0"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--mid)">Pembayaran di tempat, jadi tidak ada bukti yang perlu diverifikasi. Pembayaran tunai dicatat saat pesanan diterima.</p></div>':
+  `<div class="fc" style="margin:0;gap:10px"><p class="mini">BUKTI PEMBAYARAN</p>${o.proof?`<img class="proof" src="${o.proof}" alt="Bukti pembayaran pelanggan">`:'<p style="margin:0;font-size:14px;line-height:1.6;color:var(--mid)">'+(o.sample?'Pesanan contoh tidak memiliki bukti.':'Belum ada bukti yang diunggah.')+'</p>'}</div>
+<div style="display:flex;flex-direction:column;gap:10px"><button class="btn" id="vOk">Terima Pembayaran</button><button class="btn2" id="vNo" style="width:100%;border-color:#B3261E;color:#B3261E">Tolak Bukti</button></div>`);
+}
+function renderTs(){
+  const o=curA;$('#tsNo').textContent='PESANAN '+o.no;
+  $('#tsOpts').innerHTML=stL(o).map((t,i)=>`<label class="opt"><input type="radio" name="st" value="${i}" ${i===o.status?'checked':''}><div><b>${t}</b></div></label>`).join('');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tf]');if(t){tf=t.dataset.tf;renderTm();return}
+  const o=e.target.closest('[data-aord]');if(o){curA=ORD.find(x=>x.no===o.dataset.aord);go('tdetail');return}
+  const m=e.target.closest('[data-amenu]');if(m){toast(m.dataset.amenu+' ada di layar berikutnya.');return}
+  if(e.target.closest('#vOk')){if(curA.status===0)curA.status=1;curA.rejected=false;toast('Pembayaran diterima. Status: '+stL(curA)[curA.status]);ret('tdetail');return}
+  if(e.target.closest('#vNo')){curA.rejected=true;toast('Bukti ditolak. Hubungi pelanggan untuk unggah ulang.');ret('tdetail')}
+});
+$('#fStatus').addEventListener('submit',e=>{e.preventDefault();const n=+e.target.querySelector('input[name=st]:checked').value,o=curA;
+  if(o.status===0&&n>0&&o.by!=='cod'){toast('Verifikasi pembayaran dulu sebelum mengubah status.');return}
+  o.status=n;toast('Status diubah: '+stL(o)[n]);ret('tdetail')});
+$('#askExitA').addEventListener('click',()=>{$('#stay').textContent='Tidak, kembali ke Dashboard';dlg.classList.add('on')});
+let curP=P[0];
+const PAL=['#7A9A52','#B8863B','#C98A2B','#5E8B5A','#A5633C','#8E6B4A','#B05A6B','#6B7FA0'];
+function canAdd(n,q){const x=find(n);if(!x||off(x)){toast(n+' sedang habis.');return false}if((C[n]||0)+q>x.s){toast('Stok '+n+' tersisa '+x.s+'.');return false}return true}
+function renderBer(){
+  $('#pg').innerHTML=P.map(x=>`<div class="pc ${off(x)?'hab':''}" data-open="${x.n}" data-n="${x.n.toLowerCase()}" data-k="${x.k}" style="cursor:pointer"><div class="ph" style="background:${x.c}">${x.n[0]}</div><div class="pb"><b>${x.n}</b><span>${x.d}</span><div class="pr"><i>${off(x)?'Habis':rp(x.p)}</i><button class="add" aria-label="Tambah ${x.n} ke keranjang" data-add="${x.n}" ${off(x)?'disabled':''}>+</button></div></div></div>`).join('');
+  filt();
+}
+const stChip=x=>!x.a?'<span class="ch">Nonaktif</span>':x.s<=0?'<span class="ch rej">Habis</span>':'<span class="ch ok">Tersedia</span>';
+function renderAp(){
+  $('#apList').innerHTML=P.map(x=>`<div class="lr" data-ap="${x.n}"><div class="sw" style="background:${x.c}">${x.n[0]}</div><div class="lt"><b>${x.n}</b><span>${x.k==='manis'?'Manis':'Gurih'} · ${rp(x.p)}</span><span>Stok: ${x.s}</span></div>${stChip(x)}</div>`).join('');
+}
+function renderAs(){
+  $('#asList').innerHTML=P.map(x=>`<div class="lr" style="cursor:default;flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;align-items:center;gap:12px"><div class="sw" style="width:48px;height:48px;font-size:22px;background:${x.c}">${x.n[0]}</div><div class="lt"><b>${x.n}</b><span>Stok: ${x.s}</span></div>${stChip(x)}</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div class="stp" style="gap:6px"><button data-sq="${x.n}|-1" aria-label="Kurangi stok ${x.n}" style="width:40px;height:40px">−</button><b style="font-size:16px;min-width:32px">${x.s}</b><button data-sq="${x.n}|1" aria-label="Tambah stok ${x.n}" style="width:40px;height:40px">+</button><button data-sq="${x.n}|10" aria-label="Tambah 10 stok ${x.n}" style="width:auto;height:40px;border-radius:20px;padding:0 12px;font-size:13px;font-weight:700">+10</button></div><label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;min-height:44px"><input type="checkbox" data-av="${x.n}" ${x.a?'checked':''} style="width:22px;height:22px;accent-color:#4A2C1D">Tersedia</label></div></div>`).join('');
+}
+function fillF(p,x){
+  const g=i=>$('#'+p+i);
+  g('N').value=x?x.n:'';g('K').value=x?x.k:'manis';g('P').value=x?x.p:'';g('S').value=x?x.s:'';g('D').value=x?x.d:'';g('L').value=x?x.l:'';g('A').checked=x?x.a:true;
+  const c=x?x.c:PAL[0];$$('#'+(p==='t'?'fTambah':'fUbahP')+' input[type=radio]').forEach(r=>r.checked=r.value===c);
+  const f=$('#'+(p==='t'?'fTambah':'fUbahP'));f.querySelectorAll('.fld').forEach(d=>d.classList.remove('err'));f.querySelectorAll('.em').forEach(m=>m.remove());
+}
+function ferr(el,msg){const fl=el.closest('.fld');let m=fl.querySelector('.em');if(!m){m=document.createElement('p');m.className='em';m.setAttribute('role','alert');fl.appendChild(m)}fl.classList.add('err');m.textContent=msg;m.style.display='block';el.focus();toast(msg)}
+function readF(p){const g=i=>$('#'+p+i),f=$('#'+(p==='t'?'fTambah':'fUbahP')),c=f.querySelector('input[type=radio]:checked');
+  return{n:g('N').value.trim(),k:g('K').value,p:+g('P').value,s:Math.round(+g('S').value),d:g('D').value.trim(),l:g('L').value.trim()||g('D').value.trim(),a:g('A').checked,c:c?c.value:PAL[0]}}
+$('#fTambah').addEventListener('submit',e=>{e.preventDefault();if(!ok(e.target))return;const v=readF('t');
+  if(P.some(x=>x.n.toLowerCase()===v.n.toLowerCase())){ferr($('#tN'),'Nama produk sudah ada.');return}
+  P.push(v);toast(v.n+' ditambahkan ke katalog.');ret('aprod')});
+$('#fUbahP').addEventListener('submit',e=>{e.preventDefault();if(!ok(e.target))return;const v=readF('u'),old=curP.n;
+  if(P.some(x=>x!==curP&&x.n.toLowerCase()===v.n.toLowerCase())){ferr($('#uN'),'Nama produk sudah ada.');return}
+  if(v.n!==old){ORD.forEach(o=>o.items.forEach(it=>{if(it[0]===old)it[0]=v.n}));if(C[old]){C[v.n]=C[old];delete C[old]}}
+  Object.assign(curP,v);upd();toast('Perubahan '+v.n+' disimpan.');ret('aprod')});
+function renderAl(){
+  const V=ORD.filter(o=>o.status>=1),D=ORD.filter(o=>o.status===3),sum=a=>a.reduce((t,o)=>t+tot(o),0),sales=sum(V);
+  const cs=[['TOTAL PESANAN',ORD.length],['PENJUALAN TERVERIFIKASI',rp(sales)],['PENDAPATAN SELESAI',rp(sum(D))],['RATA-RATA / PESANAN',rp(V.length?Math.round(sales/V.length):0)]];
+  const st=[['Menunggu verifikasi',ORD.filter(isV).length],['Ditolak',ORD.filter(o=>o.rejected).length],['Diproses',ORD.filter(o=>o.status===1).length],['Diantar / siap diambil',ORD.filter(o=>o.status===2).length],['Selesai',D.length]];
+  const py=['transfer','qris','cod'].map(k=>[BYN[k],ORD.filter(o=>o.by===k).length]),mx=a=>Math.max(1,...a.map(x=>x[1]));
+  const bars=a=>a.map(([l,n])=>`<div><div class="sr"><span>${l}</span><b style="color:var(--brown)">${n}</b></div><div class="bar2"><i style="width:${Math.round(n/mx(a)*100)}%"></i></div></div>`).join('');
+  const days={};V.forEach(o=>{const d=o.at||'-';(days[d]=days[d]||[0,0]);days[d][0]++;days[d][1]+=tot(o)});
+  const dl=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0]));
+  $('#alBody').innerHTML=`<div class="stg" style="margin:0">${cs.map(([l,n])=>`<div class="stat"><small>${l}</small><b style="font-size:${String(n).length>8?18:24}px">${n}</b></div>`).join('')}</div>
+<div class="fc" style="margin:0;gap:12px"><p class="mini">STATUS PESANAN</p>${bars(st)}</div>
+<div class="fc" style="margin:0;gap:12px"><p class="mini">METODE PEMBAYARAN</p>${bars(py)}</div>
+<div class="fc" style="margin:0;gap:10px"><p class="mini">PENJUALAN HARIAN (TERVERIFIKASI)</p>${dl.length?dl.map(([d,[n,t]])=>`<div class="sr"><span>${d==='-'?'-':tgl(d)} · ${n} pesanan</span><b style="color:var(--brown)">${rp(t)}</b></div>`).join(''):'<span style="font-size:14px;color:var(--mid)">Belum ada penjualan.</span>'}</div>
+<p style="margin:0;font-size:12px;color:var(--soft);text-align:center">Penjualan terverifikasi = pesanan yang pembayarannya sudah diterima. Data pesanan contoh ikut dihitung.</p>`;
+}
+function renderAr(){
+  const m={};ORD.filter(o=>o.status>=1).forEach(o=>o.items.forEach(([n,q,p])=>{(m[n]=m[n]||[0,0]);m[n][0]+=q;m[n][1]+=q*(p||0)}));
+  const a=Object.entries(m).sort((x,y)=>y[1][0]-x[1][0]),max=a.length?a[0][1][0]:1;
+  $('#arBody').innerHTML=a.length?a.map(([n,[q,r]],i)=>{const x=find(n);return `<div class="lr" style="cursor:default"><div class="rk">${i+1}</div><div class="sw" style="width:48px;height:48px;font-size:22px;background:${x?x.c:'#8E6B4A'}">${n[0]}</div><div class="lt"><b>${n}</b><span>${q} terjual · ${rp(r)}</span><div class="bar2"><i style="width:${Math.round(q/max*100)}%"></i></div></div></div>`}).join(''):'<div class="fc" style="margin:0;text-align:center"><p style="margin:0;font-size:14px;color:var(--mid)">Belum ada penjualan terverifikasi.</p></div>';
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-ap]');if(p){curP=find(p.dataset.ap);go('aubah');return}
+  const q=e.target.closest('[data-sq]');if(q){const[n,d]=q.dataset.sq.split('|'),x=find(n);x.s=Math.max(0,x.s+(+d));renderAs();return}
+  const t=e.target.closest('[data-lt]');if(t){go(t.dataset.lt,true)}
+});
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-av]');if(c){find(c.dataset.av).a=c.checked;renderAs();toast(c.dataset.av+(c.checked?' dibuka untuk dijual.':' dinonaktifkan.'))}});
+$$('form button[type=submit]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();b.form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}));
+go('splash');
+</script>
+</body>
+</html>
