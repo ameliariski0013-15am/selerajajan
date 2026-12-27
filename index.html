@@ -736,5 +736,48 @@ document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closes
 $$('form button[type=submit]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();b.form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}));
 go('splash');
 </script>
+<!-- File Audio -->
+<audio id="bgMusic" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Tombol Musik Melayang -->
+<button id="musicBtn" onclick="toggleMusic()" aria-label="Putar atau jeda musik" style="
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9999;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid #F3D9A8;
+  background-color: #4A2C1D;
+  color: #FFFDF9;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(74,44,29,0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+">
+  🎵 Putar Lagu
+</button>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+      btn.textContent = '⏸️ Pause';
+    } else {
+      music.pause();
+      btn.textContent = '🎵 Putar Lagu';
+    }
+  }
+</script>
 </body>
 </html>
