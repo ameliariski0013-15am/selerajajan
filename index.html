@@ -742,7 +742,7 @@ go('splash');
 </audio>
 
 <!-- Tombol Musik Melayang -->
-<button id="musicBtn" onclick="toggleMusic()" aria-label="Putar atau jeda musik" style="
+<button id="musicBtn" onclick="toggleMusic(event)" aria-label="Putar atau jeda musik" style="
   position: fixed;
   bottom: 18px;
   right: 18px;
@@ -768,16 +768,33 @@ go('splash');
 <script>
   const music = document.getElementById('bgMusic');
   const btn = document.getElementById('musicBtn');
+  let sudahAutoPlay = false;
 
-  function toggleMusic() {
+  function updateBtn() {
+    btn.textContent = music.paused ? '🎵 Putar Lagu' : '⏸️ Pause';
+  }
+
+  function toggleMusic(e) {
+    if (e) e.stopPropagation();
+    sudahAutoPlay = true;
     if (music.paused) {
       music.play();
-      btn.textContent = '⏸️ Pause';
     } else {
       music.pause();
-      btn.textContent = '🎵 Putar Lagu';
     }
+    updateBtn();
   }
+
+  function autoStartMusic() {
+    if (sudahAutoPlay) return;
+    sudahAutoPlay = true;
+    music.play().then(updateBtn).catch(() => {
+      sudahAutoPlay = false;
+    });
+  }
+
+  document.addEventListener('click', autoStartMusic, { once: true });
+  document.addEventListener('touchstart', autoStartMusic, { once: true });
 </script>
 </body>
 </html>
